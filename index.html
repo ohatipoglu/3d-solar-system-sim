@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>3D Güneş Sistemi Simülasyonu (Dünya ve Ay) - V2</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div id="loading-text">Evren Yükleniyor...</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="hud-top" class="panel">
+        <div id="status-badge" class="status-indicator realtime">GERÇEK ZAMANLI</div>
+        <div class="time-display" id="ui-time">Yükleniyor...</div>
+        <div class="date-sub" id="ui-date">UTC & İstanbul Saati</div>
+        
+        <div class="info-grid">
+            <div class="info-item">Mevsim (K.Y.K)<span class="info-value" id="ui-season">🌍 --</span></div>
+            <div class="info-item">Ay Evresi<span class="info-value" id="ui-moonphase">🌕 --</span></div>
+            <div class="info-item">Dünya - Güneş Mesafesi<span class="info-value" id="ui-dist-sun">-- km</span></div>
+            <div class="info-item">Dünya - Ay Mesafesi<span class="info-value" id="ui-dist-moon">-- km</span></div>
+        </div>
+    </div>
+
+    <div id="panel-side" class="panel">
+        <h4 class="panel-title">Kamera Hedefi [C]</h4>
+        <button class="btn target-btn active" data-target="earth">🌍 Dünya'ya Odaklan</button>
+        <button class="btn target-btn" data-target="moon">🌑 Ay'a Odaklan</button>
+        <button class="btn target-btn" data-target="sun">☀️ Güneş'e Odaklan</button>
+        <button class="btn target-btn" data-target="free">🛸 Serbest Kamera</button>
+        <hr class="panel-divider">
+        <h4 class="panel-title">Görünüm</h4>
+        <button class="btn" id="btn-scale-mode">Ölçek: Görsel / Eğitici</button>
+        <button class="btn" id="btn-grid-toggle">Eklitik Düzlem: KAPALI</button>
+    </div>
+
+    <div id="controls-bottom" class="panel">
+        <div class="control-row">
+            <input type="date" id="date-picker">
+            <input type="time" id="time-picker" step="1">
+            <button class="btn" id="btn-now" title="Şu anki zamana dön [R]">🕒 Şimdi</button>
+            <div class="flex-grow"></div>
+            <button class="btn btn-wide" id="btn-playpause">⏸️ Duraklat</button>
+        </div>
+        <div class="control-row">
+            <div class="slider-container">
+                <span class="slider-label">Hız:</span>
+                <input type="range" id="speed-slider" min="0" max="100" value="0">
+                <span id="speed-display" class="speed-display-span">1x</span>
+            </div>
+        </div>
+        <div class="control-row justify-center">
+            <button class="btn speed-preset" data-speed="1">1x</button>
+            <button class="btn speed-preset" data-speed="10">10x</button>
+            <button class="btn speed-preset" data-speed="100">100x</button>
+            <button class="btn speed-preset" data-speed="1000">1K x</button>
+            <button class="btn speed-preset" data-speed="10000">10K x</button>
+            <button class="btn speed-preset" data-speed="100000">100K x</button>
+            <button class="btn speed-preset" data-speed="1000000">1M x</button>
+        </div>
+    </div>
+
+    <script type="module" src="main.js" defer></script>
+</body>
+</html>
